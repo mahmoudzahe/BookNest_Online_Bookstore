@@ -1,6 +1,6 @@
 "use client";
 
-import { ACCOUNT_MENU_WIDTH } from "../constants";
+import { ACCOUNT_MENU_WIDTH, APP_ROUTES, BOOKNEST_LOGO_PATH, NAVBAR_MIN_HEIGHT, USER_ROLES } from "../constants";
 import { useEffect, useState } from "react";
 import {
   AppBar,
@@ -13,6 +13,7 @@ import {
   IconButton,
   InputAdornment,
   ListItemText,
+  ListItemIcon,
   Menu,
   MenuItem,
   Stack,
@@ -26,6 +27,7 @@ import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { alpha } from "@mui/material/styles";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeIcon from "@mui/icons-material/LightMode";
+import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import RouterLink from "./NextLink";
 import type { FormEvent, MouseEvent } from "react";
@@ -38,16 +40,14 @@ import LanguageToggle from "./LanguageToggle";
 import type { Category } from "../types/book";
 import { T, useI18n } from "@/i18n/LocaleContext";
 import { ARABIC_LOCALE, RTL_DIRECTION } from "@/i18n/localeConstants";
-const booknestLogo = "/assets/booknest-logo.svg";
 
 function NavBar() {
   const { t, locale } = useI18n();
   const readableArabicNav =
     locale === ARABIC_LOCALE
       ? {
-          fontFamily: '"Segoe UI", Arial, sans-serif',
-          fontSize: "0.95rem",
-          fontWeight: 400,
+          fontSize: "1rem",
+          fontWeight: 600,
         }
       : {};
   const { user, loading, logout } = useAuth();
@@ -87,14 +87,14 @@ function NavBar() {
   }, []);
 
   useEffect(() => {
-    setSearch(pathname === "/books" ? (searchParams.get("q") ?? "") : "");
+    setSearch(pathname === APP_ROUTES.books ? (searchParams.get("q") ?? "") : "");
   }, [pathname, searchParams]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const q = search.trim();
-    router.push(q ? `/books?q=${encodeURIComponent(q)}` : "/books");
+    router.push(q ? `${APP_ROUTES.books}?q=${encodeURIComponent(q)}` : APP_ROUTES.books);
   }
 
   function openCategories(event: MouseEvent<HTMLButtonElement>) {
@@ -104,7 +104,7 @@ function NavBar() {
   function handleLogout() {
     setUserAnchor(null);
     logout();
-    router.push("/");
+    router.push(APP_ROUTES.home);
   }
 
   return (
@@ -127,7 +127,7 @@ function NavBar() {
         <Toolbar
           disableGutters
           sx={{
-            minHeight: 76,
+            minHeight: NAVBAR_MIN_HEIGHT,
             py: { xs: 1.25, md: 0 },
             gap: { xs: 1, md: 2 },
             flexWrap: "wrap",
@@ -135,7 +135,7 @@ function NavBar() {
         >
           <Stack
             component={RouterLink}
-            href="/"
+            href={APP_ROUTES.home}
             aria-label={t("BookNest home")}
             direction="row"
             spacing={1}
@@ -147,7 +147,7 @@ function NavBar() {
           >
             <Box
               component="img"
-              src={booknestLogo}
+              src={BOOKNEST_LOGO_PATH}
               alt={t("BookNest logo")}
               sx={{ width: 40, height: 40 }}
             />
@@ -163,7 +163,7 @@ function NavBar() {
           >
             <Button
               component={RouterLink}
-              href="/books"
+              href={APP_ROUTES.books}
               sx={{ color: "inherit", ...readableArabicNav }}
             >
               <T text="Books" />
@@ -183,7 +183,7 @@ function NavBar() {
             >
               <MenuItem
                 component={RouterLink}
-                href="/books"
+                href={APP_ROUTES.books}
                 onClick={() => setCategoryAnchor(null)}
                 sx={readableArabicNav}
               >
@@ -194,7 +194,7 @@ function NavBar() {
                 <MenuItem
                   key={category.id}
                   component={RouterLink}
-                  href={`/books?category=${category.id}`}
+                  href={`${APP_ROUTES.books}?category=${category.id}`}
                   onClick={() => setCategoryAnchor(null)}
                   sx={readableArabicNav}
                 >
@@ -256,6 +256,14 @@ function NavBar() {
                   bgcolor: "action.hover",
                   borderRadius: 6,
                 },
+                ...(locale === ARABIC_LOCALE
+                  ? {
+                      "& .MuiInputBase-input": {
+                        fontSize: "0.95rem",
+                        fontWeight: 500,
+                      },
+                    }
+                  : {}),
               }}
             />
           </Stack>
@@ -263,7 +271,7 @@ function NavBar() {
           <LanguageToggle />
           <IconButton
             component={RouterLink}
-            href="/cart"
+            href={APP_ROUTES.cart}
             color="primary"
             aria-label={t("Shopping cart with {count} items", {
               count: totalItems,
@@ -333,11 +341,11 @@ function NavBar() {
 
                   <Divider />
 
-                  {user.role === "admin" && (
+                  {user.role === USER_ROLES.admin && (
                     <>
                       <MenuItem
                         component={RouterLink}
-                        href="/admin"
+                        href={APP_ROUTES.admin}
                         onClick={() => setUserAnchor(null)}
                       >
                         <ListItemText>
@@ -350,7 +358,20 @@ function NavBar() {
 
                   <MenuItem
                     component={RouterLink}
-                    href="/profile"
+                    href={APP_ROUTES.dashboard}
+                    onClick={() => setUserAnchor(null)}
+                  >
+                    <ListItemIcon>
+                      <DashboardOutlinedIcon fontSize="small" />
+                    </ListItemIcon>
+                    <ListItemText>
+                      <T text="My Dashboard" />
+                    </ListItemText>
+                  </MenuItem>
+
+                  <MenuItem
+                    component={RouterLink}
+                    href={APP_ROUTES.profile}
                     onClick={() => setUserAnchor(null)}
                   >
                     <ListItemText>
@@ -360,7 +381,7 @@ function NavBar() {
 
                   <MenuItem
                     component={RouterLink}
-                    href="/my-orders"
+                    href={APP_ROUTES.myOrders}
                     onClick={() => setUserAnchor(null)}
                   >
                     <ListItemText>
@@ -370,7 +391,7 @@ function NavBar() {
 
                   <MenuItem
                     component={RouterLink}
-                    href="/change-password"
+                    href={APP_ROUTES.changePassword}
                     onClick={() => setUserAnchor(null)}
                   >
                     <ListItemText>
@@ -387,13 +408,13 @@ function NavBar() {
               </>
             ) : (
               <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <Button component={RouterLink} href="/login" variant="outlined">
+                <Button component={RouterLink} href={APP_ROUTES.login} variant="outlined">
                   <T text="Log In" />
                 </Button>
 
                 <Button
                   component={RouterLink}
-                  href="/register"
+                  href={APP_ROUTES.register}
                   variant="contained"
                 >
                   <T text="Register" />

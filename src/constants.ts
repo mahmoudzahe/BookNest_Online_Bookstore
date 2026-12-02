@@ -8,6 +8,15 @@ export const APP_ROUTES = {
   login: "/login",
   register: "/register",
   orderSuccessPrefix: "/order-success/",
+  books: "/books",
+  dashboard: "/dashboard",
+  profile: "/profile",
+  myOrders: "/my-orders",
+  orderDetailsPrefix: "/my-orders/",
+  changePassword: "/change-password",
+  adminBooks: "/admin/books",
+  adminOrders: "/admin/orders",
+  adminUsers: "/admin/users",
 } as const;
 
 export const USER_ROLES = {
@@ -30,6 +39,7 @@ export const BOOK_SORT_OPTIONS = [
 ] as const;
 
 export const ACCOUNT_MENU_WIDTH = 245;
+export const USER_DASHBOARD_RECENT_ORDERS_LIMIT = 4;
 
 export const LOW_STOCK_THRESHOLD = 5;
 
