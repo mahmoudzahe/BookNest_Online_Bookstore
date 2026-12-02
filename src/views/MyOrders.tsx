@@ -5,7 +5,6 @@ import {
   Alert,
   Box,
   Button,
-  Chip,
   CircularProgress,
   Container,
   Paper,
@@ -15,6 +14,7 @@ import {
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import RouterLink from "../components/NextLink";
+import OrderStatusChip from "@/components/OrderStatusChip";
 import { useAuth } from "../auth/AuthContext";
 import { getUserOrders } from "../services/ordersApi";
 import { getBooks } from "../services/booksApi";
@@ -137,20 +137,10 @@ function MyOrders() {
                           {new Date(order.createdAt).toLocaleDateString()}
                         </Typography>
                       </Stack>
-                      <Chip
-                        label={t(order.status)}
-                        color={
-                          order.status === "delivered"
-                            ? "success"
-                            : order.status === "cancelled"
-                              ? "default"
-                              : "primary"
-                        }
+                      <OrderStatusChip
+                        status={order.status}
                         size="small"
-                        sx={{
-                          alignSelf: "flex-start",
-                          textTransform: "capitalize",
-                        }}
+                        sx={{ alignSelf: "flex-start", textTransform: "capitalize" }}
                       />
                     </Stack>
 

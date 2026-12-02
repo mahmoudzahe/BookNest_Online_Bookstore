@@ -1,4 +1,4 @@
-import { Button, Chip, IconButton, Stack, Tooltip } from "@mui/material";
+import { Button, IconButton, Stack, Tooltip } from "@mui/material";
 import type { GridColDef } from "@mui/x-data-grid";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import RestoreIcon from "@mui/icons-material/Restore";
@@ -6,13 +6,16 @@ import type { Order } from "../../types/order";
 import type { AuthUser } from "../../types/user";
 import { money } from "../formatters";
 import { T } from "@/i18n/LocaleContext";
-import type { Translator } from "@/i18n/translation";
+import type { Locale, Translator } from "@/i18n/translation";
+import OrderStatusChip from "@/components/OrderStatusChip";
+import { orderDate } from "@/utils/dashboardAnalytics";
 
 export function orderColumns(
   users: AuthUser[],
   onView: (order: Order) => void,
   onArchive: (order: Order) => void,
   t: Translator,
+  locale: Locale,
 ): GridColDef<Order>[] {
   return [
     {
@@ -39,7 +42,7 @@ export function orderColumns(
       headerName: t("Date"),
       minWidth: 125,
       flex: 1,
-      renderCell: ({ row }) => new Date(row.createdAt).toLocaleDateString(),
+      renderCell: ({ row }) => orderDate(row.createdAt, locale),
     },
     {
       field: "status",
@@ -47,17 +50,7 @@ export function orderColumns(
       minWidth: 120,
       flex: 1,
       renderCell: ({ row }) => (
-        <Chip
-          size="small"
-          label={t(row.status)}
-          color={
-            row.status === "delivered"
-              ? "success"
-              : row.status === "cancelled"
-                ? "error"
-                : "default"
-          }
-        />
+        <OrderStatusChip status={row.status} size="small" />
       ),
     },
     {

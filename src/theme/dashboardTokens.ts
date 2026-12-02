@@ -1,13 +1,8 @@
 import type { PaletteMode } from "@mui/material";
-
-export type DashboardAccent = "teal" | "blue" | "amber" | "purple";
+import type { OrderStatus } from "@/constants/orderStatus";
 
 export type DashboardTokens = {
-  accents: Record<DashboardAccent, string>;
-  statusColors: Record<
-    "pending" | "shipped" | "delivered" | "cancelled",
-    string
-  >;
+  statusColors: Record<OrderStatus, string>;
   revenueColor: string;
   hero: {
     background: string;
@@ -34,20 +29,23 @@ declare module "@mui/material/styles" {
 }
 
 export function createDashboardTokens(mode: PaletteMode): DashboardTokens {
+  const dark = mode === "dark";
+
   return {
-    accents: {
-      teal: "#238E91",
-      blue: "#4786C3",
-      amber: "#D69B37",
-      purple: "#8373C8",
-    },
-    statusColors: {
-      pending: "#D7A043",
-      shipped: "#4A8ACB",
-      delivered: "#329A7C",
-      cancelled: "#B67A88",
-    },
-    revenueColor: mode === "dark" ? "#72CAD0" : "#217C89",
+    statusColors: dark
+      ? {
+          pending: "#F1C21B",
+          shipped: "#78A9FF",
+          delivered: "#3DDBD9",
+          cancelled: "#A8A8A8",
+        }
+      : {
+          pending: "#8E6A00",
+          shipped: "#0043CE",
+          delivered: "#007D79",
+          cancelled: "#6F6F6F",
+        },
+    revenueColor: dark ? "#72CAD0" : "#217C89",
     hero: {
       background:
         "linear-gradient(110deg, #173E50 0%, #235F70 55%, #307C86 100%)",

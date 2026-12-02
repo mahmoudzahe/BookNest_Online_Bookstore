@@ -5,11 +5,12 @@ import { createDashboardTokens } from "./dashboardTokens";
 import { arSD as arGrid } from "@mui/x-data-grid/locales";
 import { arSD as arMaterial } from "@mui/material/locale";
 import type { Locale } from "@/i18n/translation";
+import { ARABIC_LOCALE, ENGLISH_LOCALE, LTR_DIRECTION, RTL_DIRECTION } from "@/i18n/localeConstants";
 
-export function makeTheme(mode: PaletteMode, locale: Locale = "en") {
+export function makeTheme(mode: PaletteMode, locale: Locale = ENGLISH_LOCALE) {
   return createTheme(
     {
-      direction: locale === "ar" ? "rtl" : "ltr",
+      direction: locale === ARABIC_LOCALE ? RTL_DIRECTION : LTR_DIRECTION,
       palette: {
         mode,
         primary: { main: mode === "dark" ? "#81c8d6" : "#20566a" },
@@ -19,13 +20,13 @@ export function makeTheme(mode: PaletteMode, locale: Locale = "en") {
         },
       },
       typography: {
-        fontFamily: "Arial, sans-serif",
+        fontFamily: locale === ARABIC_LOCALE ? "Tahoma, Arial, sans-serif" : "Arial, sans-serif",
         button: { textTransform: "none" },
       },
       shape: { borderRadius: 10 },
       dashboard: createDashboardTokens(mode),
       components: createComponentOverrides(mode),
     },
-    ...(locale === "ar" ? [arMaterial, arGrid] : []),
+    ...(locale === ARABIC_LOCALE ? [arMaterial, arGrid] : []),
   );
 }

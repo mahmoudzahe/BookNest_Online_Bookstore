@@ -18,7 +18,7 @@ import {
 import { T, useI18n } from "@/i18n/LocaleContext";
 
 export default function AdminOrders() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const {
     users,
     tab,
@@ -41,7 +41,7 @@ export default function AdminOrders() {
     updateStatus,
     updateArchive,
   } = useAdminOrders();
-  const columns = orderColumns(users, openOrder, setArchiving, t);
+  const columns = orderColumns(users, openOrder, setArchiving, t, locale);
 
   return (
     <>

@@ -5,7 +5,6 @@ import {
   Alert,
   Box,
   Button,
-  Chip,
   CircularProgress,
   Container,
   Dialog,
@@ -23,6 +22,8 @@ import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { getBooks } from "../services/booksApi";
 import { useParams } from "next/navigation";
 import RouterLink from "../components/NextLink";
+import OrderStatusChip from "@/components/OrderStatusChip";
+import { ORDER_STATUS } from "@/constants/orderStatus";
 import { useAuth } from "../auth/AuthContext";
 import { cancelUserOrder, getUserOrder } from "../services/ordersApi";
 import type { Order } from "../types/order";
@@ -147,15 +148,8 @@ function OrderDetails() {
                     {new Date(order.createdAt).toLocaleString()}
                   </Typography>
                 </Stack>
-                <Chip
-                  label={t(order.status)}
-                  color={
-                    order.status === "delivered"
-                      ? "success"
-                      : order.status === "cancelled"
-                        ? "default"
-                        : "primary"
-                  }
+                <OrderStatusChip
+                  status={order.status}
                   sx={{ alignSelf: "flex-start", textTransform: "capitalize" }}
                 />
               </Stack>
@@ -284,7 +278,7 @@ function OrderDetails() {
                       </Stack>
                     </Paper>
 
-                    {order.status === "pending" && (
+                    {order.status === ORDER_STATUS.pending && (
                       <Button
                         variant="outlined"
                         color="error"

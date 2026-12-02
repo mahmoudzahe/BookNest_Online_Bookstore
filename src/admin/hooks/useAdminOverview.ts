@@ -3,11 +3,9 @@ import { getAdminOverview } from "@/services/adminApi";
 import type { Translator } from "@/i18n/translation";
 
 export function useAdminOverview(t: Translator) {
-  const [data, setData] = useState<Awaited<
-    ReturnType<typeof getAdminOverview>
-  > | null>(null);
+  const [data, setData] = useState<Awaited<ReturnType<typeof getAdminOverview>> | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -16,8 +14,7 @@ export function useAdminOverview(t: Translator) {
         if (active) setData(result);
       })
       .catch(() => {
-        if (active)
-          setError(t("Could not load store statistics. Check JSON Server."));
+        if (active) setFailed(true);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -27,5 +24,9 @@ export function useAdminOverview(t: Translator) {
     };
   }, []);
 
-  return { data, loading, error };
+  return {
+    data,
+    loading,
+    error: failed ? t("Could not load store statistics. Check JSON Server.") : "",
+  };
 }

@@ -26,12 +26,7 @@ export const COUPON_MIN_DISCOUNT = 1;
 export const COUPON_MAX_DISCOUNT = 100;
 export const DEFAULT_COUPON_DISCOUNT = 10;
 
-export const ORDER_STATUSES = [
-  "pending",
-  "shipped",
-  "delivered",
-  "cancelled",
-] as const;
+export { ORDER_STATUSES } from "@/constants/orderStatus";
 
 export const adminTableHeight = (rows: number) =>
   Math.min(ADMIN_PAGE_SIZE, Math.max(rows, ADMIN_TABLE_MIN_ROWS)) *
